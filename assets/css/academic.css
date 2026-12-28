@@ -99,8 +99,16 @@ header .publication-links { margin: .9rem 0 1.4rem; }
 .lab-index { text-align: center; font-size: .85em; margin: .6rem 0 0; }
 .archive__item-excerpt { font-size: .92em; }
 .archive .archive__subtitle, .archive .page__meta { color: inherit; }
-.author__urls-wrapper button.btn.btn--inverse { color: var(--academic-accent); border: 1px solid var(--academic-accent); background: var(--global-bg-color); }
-.author__urls-wrapper button.btn.btn--inverse:is(.open,:hover,:focus-visible) { background: var(--academic-accent); color: var(--global-bg-color); }
+/* The theme applies important color and border rules to inverse buttons. */
+.author__urls-wrapper button.btn.btn--inverse {
+  color: var(--academic-accent) !important;
+  border-color: var(--academic-accent) !important;
+  background-color: var(--global-bg-color);
+}
+.author__urls-wrapper button.btn.btn--inverse:is([aria-expanded="true"],:hover,:focus-visible) {
+  background-color: var(--academic-accent);
+  color: var(--global-bg-color) !important;
+}
 @media (max-width: 570px) {
   .lab-feature { grid-template-columns: minmax(0, 1fr); }
   .lab-feature img { max-height: 13rem; object-fit: cover; object-position: 50% 30%; }
