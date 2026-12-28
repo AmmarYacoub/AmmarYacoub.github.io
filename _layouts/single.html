@@ -19,8 +19,8 @@ layout: default
 
   <article class="page" itemscope itemtype="http://schema.org/CreativeWork">
     {% if page.title %}<meta itemprop="headline" content="{{ page.title | markdownify | strip_html | strip_newlines | escape_once }}">{% endif %}
-    {% if page.excerpt %}<meta itemprop="description" content="{{ page.excerpt | markdownify | strip_html | strip_newlines | escape_once }}">{% endif %}
-    {% if page.date %}<meta itemprop="datePublished" content="{{ page.date | date: "%B %d, %Y" }}">{% endif %}
+    {% if page.excerpt %}<meta itemprop="description" content="{{ page.summary | default: page.excerpt | markdownify | strip_html | strip_newlines | escape_once }}">{% endif %}
+    {% if page.date and page.status != 'submitted' and page.status != 'accepted' %}<meta itemprop="datePublished" content="{{ page.date | date: '%Y-%m-%d' }}">{% endif %}
     {% if page.modified %}<meta itemprop="dateModified" content="{{ page.modified | date: "%B %d, %Y" }}">{% endif %}
 
     <div class="page__inner-wrap">
@@ -33,52 +33,38 @@ layout: default
         {% if page.modified %}
           <p class="page__date"><strong><i class="fa fa-fw fa-calendar" aria-hidden="true"></i> {{ site.data.ui-text[site.locale].date_label | default: "Published:" }}</strong> <time datetime="{{ page.modified | date: "%Y-%m-%d" }}">{{ page.modified | date: "%B %d, %Y" }}</time></p>
         {% endif %}
-        
+
         {% if page.collection == 'teaching' %}
           <p> {{ page.type }}, <i>{{ page.venue }}</i>, {{ page.date | default: "1900-01-01" | date: "%Y" }} </p>
         {% elsif page.collection == 'awards' %}
-          <p>{{ page.venue }} · {{ page.date | date: "%Y" }}</p>
-        {% elsif page.status == 'submitted' %}
-          <p>Submitted to <i>{{ page.venue }}</i></p>
-        {% elsif page.collection == 'publications' and page.status == 'accepted' %}
-          <p>Accepted in <i>{{ page.venue }}</i>, {{ page.date | date: "%Y" }}</p>
-        {% elsif page.collection == 'publications' and page.status != 'published' %}
-          <p>Conference paper: <i>{{ page.venue }}</i>, {{ page.date | date: "%Y" }}</p>
+          <p>{{ page.venue | escape }} · {% if page.display_year %}{{ page.display_year }}{% else %}{{ page.date | date: '%Y' }}{% endif %}</p>
+        {% elsif page.collection == 'publications' %}
+          {% include publication-meta.html paper=page %}
+          {% include publication-links.html paper=page %}
         {% elsif page.venue and page.date %}
           <p>Published in <i>{{ page.venue }}</i>, {{ page.date | default: "1900-01-01" | date: "%Y" }} </p>
         {% elsif page.date %}
           <p class="page__date"><strong><i class="fa fa-fw fa-calendar" aria-hidden="true"></i> {{ site.data.ui-text[site.locale].date_label | default: "Published:" }}</strong> <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | default: "1900-01-01" | date: "%B %d, %Y" }}</time></p>
-        {% endif %}    
+        {% endif %}
         </header>
       {% endunless %}
 
       <section class="page__content" itemprop="text">
         {{ content }}
 
-        {% if page.citation and page.paperurl and page.slidesurl and page.bibtexurl %}
-          <p style="font-size: smaller">Recommended citation: {{ page.citation }}<br /><a href="{{ page.paperurl }}" target="_blank" rel="noopener noreferrer" aria-label="Download Paper (opens in a new tab)">Download Paper</a> | <a href="{{ page.slidesurl }}">Download Slides</a> | <a href="{{ page.bibtexurl }}">Download Bibtex</a></p>
-        {% elsif page.citation and page.paperurl and page.slidesurl %}
-          <p style="font-size: smaller">Recommended citation: {{ page.citation }}<br /><a href="{{ page.paperurl }}" target="_blank" rel="noopener noreferrer" aria-label="Download Paper (opens in a new tab)">Download Paper</a> | <a href="{{ page.slidesurl }}">Download Slides</a></p>
-        {% elsif page.citation and page.paperurl and page.bibtexurl %}
-          <p style="font-size: smaller">Recommended citation: {{ page.citation }}<br /><a href="{{ page.paperurl }}" target="_blank" rel="noopener noreferrer" aria-label="Download Paper (opens in a new tab)">Download Paper</a> | <a href="{{ page.bibtexurl }}">Download Bibtex</a></p>
-        {% elsif page.citation and page.paperurl %}
-          <p style="font-size: smaller">Recommended citation: {{ page.citation }}<br /><a href="{{ page.paperurl }}" target="_blank" rel="noopener noreferrer" aria-label="Download Paper (opens in a new tab)">Download Paper</a></p>
-        {% elsif page.citation and page.slidesurl and page.bibtexurl %}
-          <p style="font-size: smaller">Recommended citation: {{ page.citation }}<br /><a href="{{ page.slidesurl }}">Download Slides</a> | <a href="{{ page.bibtexurl }}">Download Bibtex</a></p>
-        {% elsif page.citation and page.slidesurl %}
-          <p style="font-size: smaller">Recommended citation: {{ page.citation }}<br /><a href="{{ page.slidesurl }}">Download Slides</a></p>
-        {% elsif page.slidesurl and page.bibtexurl %}
-          <p style="font-size: smaller"><a href="{{ page.slidesurl }}">Download Slides</a> | <a href="{{ page.bibtexurl }}">Download Bibtex</a></p>
-        {% elsif page.paperurl and page.bibtexurl %}
-          <p style="font-size: smaller"><a href="{{ page.paperurl }}" target="_blank" rel="noopener noreferrer" aria-label="Download Paper (opens in a new tab)">Download Paper</a> | <a href="{{ page.bibtexurl }}">Download Bibtex</a></p>
-        {% elsif page.citation and page.bibtexurl %}
-          <p style="font-size: smaller">Recommended citation: {{ page.citation }}<br /><a href="{{ page.bibtexurl }}">Download Bibtex</a></p>
-        {% elsif page.citation %}
-          <p style="font-size: smaller">Recommended citation: {{ page.citation }}</p>
-        {% elsif page.slidesurl %}
-          <p style="font-size: smaller"><a href="{{ page.slidesurl }}">Download Slides</a></p>
-        {% elsif page.bibtexurl %}
-          <p style="font-size: smaller"><a href="{{ page.bibtexurl }}">Download Bibtex</a></p>
+        {% if page.collection == 'publications' %}
+          {% if page.citation %}
+            <div class="paper-citation">
+              <h2>Suggested citation</h2>
+              <p>{{ page.citation | escape }}{% if page.doi %} <a href="https://doi.org/{{ page.doi | escape }}" target="_blank" rel="noopener noreferrer" aria-label="DOI {{ page.doi | escape }} (opens in a new tab)">https://doi.org/{{ page.doi | escape }}</a>{% endif %}</p>
+            </div>
+          {% endif %}
+          <a class="paper-back" href="{{ '/publications/' | relative_url }}#{{ page.category | slugify }}">← Back to {{ site.publication_category[page.category].title | default: 'Publications' }}</a>
+        {% else %}
+          {% if page.citation %}<p>{{ page.citation | escape }}</p>{% endif %}
+          {% if page.paperurl %}<a href="{{ page.paperurl | escape }}" target="_blank" rel="noopener noreferrer">Download Paper</a>{% endif %}
+          {% if page.slidesurl %}<a href="{{ page.slidesurl | escape }}">Download Slides</a>{% endif %}
+          {% if page.bibtexurl %}<a href="{{ page.bibtexurl | escape }}">Download BibTeX</a>{% endif %}
         {% endif %}
 
         {% if page.link %}<div><a href="{{ page.link }}" class="btn">{{ site.data.ui-text[site.locale].ext_link_label | default: "Direct Link" }}</a></div>{% endif %}
@@ -93,7 +79,7 @@ layout: default
 
       {% if page.share %}{% include social-share.html %}{% endif %}
 
-      {% include post_pagination.html %}
+      {% unless page.collection == 'publications' %}{% include post_pagination.html %}{% endunless %}
     </div>
 
     {% if site.comments.provider and page.comments %}

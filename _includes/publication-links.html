@@ -1,0 +1,12 @@
+{% assign paper = include.paper %}
+{% if paper.paperurl or paper.programurl or paper.doi or paper.bibtexurl %}
+<ul class="publication-links" aria-label="Resources for {{ paper.title | escape }}">
+  {% if paper.paperurl %}
+    {% assign resource_label = paper.resource_label | default: 'View article' %}
+    <li><a href="{{ paper.paperurl | relative_url | escape }}" target="_blank" rel="noopener noreferrer" aria-label="{{ resource_label | escape }} (opens in a new tab)">{{ resource_label | escape }}</a></li>
+  {% endif %}
+  {% if paper.programurl %}<li><a href="{{ paper.programurl | escape }}" target="_blank" rel="noopener noreferrer" aria-label="Conference program (opens in a new tab)">Conference program</a></li>{% endif %}
+  {% if paper.doi %}<li><a href="https://doi.org/{{ paper.doi | escape }}" target="_blank" rel="noopener noreferrer" aria-label="DOI (opens in a new tab)">DOI</a></li>{% endif %}
+  {% if paper.bibtexurl %}<li><a href="{{ paper.bibtexurl | relative_url }}" download>BibTeX</a></li>{% endif %}
+</ul>
+{% endif %}

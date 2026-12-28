@@ -3,7 +3,7 @@
 # This config file is meant for settings that affect your entire site, values
 # which you are expected to set up once and rarely need to edit after that.
 # For technical reasons, this file is *NOT* reloaded automatically when you use
-# `jekyll serve -l -H localhost`. If you change this file, please restart the 
+# `jekyll serve -l -H localhost`. If you change this file, please restart the
 # server process.
 
 # Basic Site Settings
@@ -25,12 +25,12 @@ author:
   # Biographic information
   avatar           : "ammar_Just.jpg"
   name             : "Ammar H. Yacoub"
-  pronouns         : # example: "she/her"  
+  pronouns         : # example: "she/her"
   bio              : "Ph.D. Candidate in Mechanical Engineering, specializing in System Dynamics and Control"
   location         : "Dallas, Texas"
   employer         : "Southern Methodist University"
   uri              : # URL
-  email            : "ayacoub@smu.edu" 
+  email            : "ayacoub@smu.edu"
 
   # Academic websites
   academia         : # URL
@@ -52,8 +52,8 @@ author:
   codepen          : # Username
   dribbble         : # Username
   github           : "AmmarYacoub"
-  kaggle           : # Username  
-  stackoverflow    : # User number or user number and name (i.e., use "1" or "1/jeff-atwood")    
+  kaggle           : # Username
+  stackoverflow    : # User number or user number and name (i.e., use "1" or "1/jeff-atwood")
 
   # Social media
   artstation       : # Username
@@ -66,7 +66,7 @@ author:
   keybase          : # Username
   instagram        : # Username
   lastfm           : # Username
-  linkedin         : # Username
+  linkedin         : "ammar-yacoub"
   mastodon         : # URL
   medium           : # URL
   pinterest        : # Username
@@ -85,7 +85,7 @@ author:
 # Publication Category - The following the list of publication categories and their headings
 publication_category:
   manuscripts:
-    title: 'Journal Articles'    
+    title: 'Journal Articles'
   conferences:
     title: 'Conference Papers'
   Under Review:
@@ -151,9 +151,13 @@ og_description           :  # Social media default site image description
 # For specifying social profiles
 # - https://developers.google.com/structured-data/customize/social-profiles
 social:
-  type                   : # Person or Organization (defaults to Person)
-  name                   : # If the user or organization name differs from the site's name
-  links: # An array of links to social media profiles
+  type                   : Person
+  name                   : *name
+  links:
+    - "https://orcid.org/0000-0003-3166-0709"
+    - "https://scholar.google.com/citations?user=rRk4qA8AAAAJ&hl=en"
+    - "https://github.com/AmmarYacoub"
+    - "https://www.linkedin.com/in/ammar-yacoub/"
 
 
 # Analytics
@@ -167,8 +171,14 @@ analytics:
 include:
   - .htaccess
   - _pages
-  - files
 exclude:
+  - files/paper3.pdf
+  - files/slides1.pdf
+  - files/slides2.pdf
+  - files/slides3.pdf
+  - files/bibtex1.bib
+  - files/ACC2026.pdf
+  - _pages/category-archive.html
   - talkmap
   - markdown_generator
   - _posts/2199-01-01-future-post.md
@@ -296,8 +306,8 @@ defaults:
     values:
       layout: single
       author_profile: true
-      share: true
-      comments: true
+      share: false
+      comments: false
   # _portfolio
   - scope:
       path: ""

@@ -3,42 +3,69 @@ layout: single
 title: "Curriculum vitae"
 permalink: /cv/
 author_profile: true
+excerpt: "Ammar H. Yacoub’s academic CV, including research, publications, engineering experience, teaching, and awards at SMU."
 redirect_from:
   - /resume
 ---
 
-<p><a class="academic-button" href="{{ '/files/Ammar_Yacoub_CV.pdf' | relative_url }}" target="_blank" rel="noopener noreferrer" aria-label="Download full CV (PDF, opens in a new tab)">Download full CV (PDF)</a></p>
+<div class="cv-download">
+  <a class="academic-button" href="{{ '/files/Ammar_Yacoub_CV.pdf' | relative_url }}" target="_blank" rel="noopener noreferrer" aria-label="Download full CV (PDF, opens in a new tab)">Download full CV (PDF)</a>
+  <span>December 2026 · 3 pages</span>
+</div>
 
 ## Education
 
-- **Ph.D. in Mechanical Engineering**, Southern Methodist University — in progress
+- **Ph.D. in Mechanical Engineering**, Southern Methodist University — expected May 2027
 - **M.Sc. in Mechanical/Mechatronics Engineering**, Jordan University of Science and Technology — 2022
 - **B.Sc. in Mechatronics Engineering**, University of Jordan — 2017
 
-## Research and industry experience
+## Research experience
 
-**Research Assistant · Systems Lab, Southern Methodist University**
+**Graduate Research Assistant · SMU Systems Laboratory**<br>
+September 2023–present
 
-Haptic-enabled virtual palpation for 3D elastography medical imaging; mechanical design, kinematics, dynamics, and nonlinear control of the SMU Haptic Glove.
+I design and test control methods for pneumatic actuators and study how the [SMU Haptic Glove]({{ '/research/#haptic-interfaces-for-virtual-palpation' | relative_url }}) tracks hand motion and applies forces to the fingertips. My doctoral advisor is Prof. Yildirim Hurmuzlu.
 
-**Automation Engineer · Prior industry experience**
+**Undergraduate Research Assistant · University of Jordan**<br>
+2016–2017
 
-More than five years of experience in industrial automation before doctoral research.
+I used Monte Carlo simulation to investigate how elevator control strategies affect passenger traffic.
+
+## Publications
+
+<ul class="cv-publications">
+{% for category in site.publication_category %}
+  {% assign papers = site.publications | where: 'category', category[0] %}
+  {% if papers.size > 0 %}<li><a href="{{ '/publications/' | relative_url }}#{{ category[0] | slugify }}">{{ category[1].title }} ({{ papers.size }})</a></li>{% endif %}
+{% endfor %}
+</ul>
 
 ## Teaching experience
 
-{% assign teaching = site.teaching | sort: 'date' | reverse %}
+**Graduate Teaching Assistant · Southern Methodist University**<br>
+September 2023–spring 2026
+
+I developed [laboratory exercises and curriculum]({{ '/teaching/#laboratory-development' | relative_url }}) and taught undergraduate students in three courses.
+
+{% assign teaching = site.teaching | sort: 'teaching_order' %}
+<ul>
 {% for course in teaching %}
-- [{{ course.title }}]({{ course.url | relative_url }}) — {{ course.type }}, {{ course.venue }}
+  <li><a href="{{ course.url | relative_url }}">{{ course.title | escape }}</a></li>
 {% endfor %}
+</ul>
+
+## Industry experience
+
+**Teeba Investment for Developed Food Processing · Al-Hallabat, Jordan**
+
+- **Automation Engineer, 2019–2023.** I diagnosed PLC and SCADA faults, restored communication between production equipment and the control room, and specified sensors, drives, and actuators.
+- **Electrical Engineer, 2018–2019.** I installed electrical equipment, performed diagnostic tests, and carried out preventive maintenance across the plant.
 
 ## Awards and fellowships
 
 {% assign awards = site.awards | sort: 'date' | reverse %}
+<ul class="recognition-list">
 {% for award in awards %}
-- **{{ award.date | date: '%Y' }}** · [{{ award.title }}]({{ award.url | relative_url }})
+  <li><span class="recognition-year">{% if award.display_year %}{{ award.display_year }}{% else %}{{ award.date | date: '%Y' }}{% endif %}</span><a href="{{ award.url | relative_url }}">{{ award.title | escape }}</a></li>
 {% endfor %}
-
-## Publications
-
-See the [publication list]({{ '/publications/' | relative_url }}) for research summaries, papers, and available citations.
+</ul>

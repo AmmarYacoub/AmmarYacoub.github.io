@@ -12,6 +12,7 @@ summary: Selected for dissertation support recognizing academic and research ach
 ---
 
 Selected as a recipient of the Dean’s Dissertation Fellowship for the 2026–27 academic year. The fellowship supports outstanding doctoral students during the final stage of their dissertation research and recognizes academic and research achievement.
-[View the official list of fellows](https://www.smu.edu/moody/funding/phd-fellows#deans-dissertation-fellowships)
+
+[My SMU fellowship profile](https://www.smu.edu/moody/funding/deans-dissertation-fellowships/ammar-yacoub) · [All fellows](https://www.smu.edu/moody/funding/phd-fellows#deans-dissertation-fellowships)
 
 

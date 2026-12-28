@@ -9,18 +9,32 @@ redirect_from:
 ---
 
 <div class="academic-intro">
-  <p class="eyebrow">Mechanical engineering · Southern Methodist University</p>
-  <h2>Connecting control theory<br>with the sense of touch.</h2>
-  <p class="intro-lead">I am Ammar H. Yacoub, a Mechanical Engineering Ph.D. candidate at SMU researching nonlinear control, haptics, and medical robotics.</p>
-  <div class="academic-actions">
-    <a class="academic-button" href="{{ '/research/' | relative_url }}">Explore my research →</a>
-    <a class="academic-button academic-button--outline" href="{{ '/files/Ammar_Yacoub_CV.pdf' | relative_url }}" target="_blank" rel="noopener noreferrer" aria-label="Download CV (PDF, opens in a new tab)">Download CV (PDF)</a>
+  <div class="intro-copy">
+    <p class="eyebrow">Mechanical engineering · SMU</p>
+    <h2>Connecting control theory with the sense of touch.</h2>
+    <p class="intro-lead">I’m Ammar H. Yacoub, a Ph.D. candidate at Southern Methodist University. I develop control methods for a robotic glove designed to help clinicians feel differences in tissue stiffness in 3D medical images.</p>
+    <div class="academic-actions">
+      <a class="academic-button" href="{{ '/research/' | relative_url }}">Explore research →</a>
+      <a class="academic-button academic-button--outline" href="{{ '/files/Ammar_Yacoub_CV.pdf' | relative_url }}" target="_blank" rel="noopener noreferrer" aria-label="Download CV (PDF, opens in a new tab)">Download CV (PDF)</a>
+    </div>
   </div>
+  <a class="intro-glove" href="{{ '/research/#haptic-interfaces-for-virtual-palpation' | relative_url }}">
+    <img src="{{ '/images/web/haptic-glove.webp' | relative_url }}" width="778" height="726" fetchpriority="high" alt="A gloved hand touching a billiard ball during an object-size experiment">
+    <span>SMU Haptic Glove <span aria-hidden="true">→</span></span>
+  </a>
 </div>
 
-As a Research Assistant in SMU’s Systems Lab, I develop the **SMU Haptic Glove**, a pneumatic interface for virtual palpation in 3D elastography medical imaging. My work combines mechanical design and dynamic modeling with the development and experimental validation of **sliding mode, super-twisting, and adaptive robust control** for reliable force feedback.
+As a research assistant in SMU’s Systems Lab, I work on the **SMU Haptic Glove** for virtual palpation of 3D elastography images. I model the glove’s kinematics and dynamics and experimentally test **sliding mode, super-twisting, and adaptive robust controllers** to improve force feedback from its pneumatic actuators.
 
-With more than five years of prior experience in industrial automation, I connect control theory with hardware implementation and practical engineering challenges.
+Before my Ph.D., I spent more than five years in [industrial automation]({{ '/cv/#industry-experience' | relative_url }}), working with the sensors, actuators, and control systems that keep production lines running.
+
+## Recent news
+
+<ul class="recognition-list academic-news">
+  <li><time datetime="2026-12">Dec 2026</time><span>IEEE CDC in Honolulu featured our <a href="{{ '/publication/Adaptive' | relative_url }}">adaptive sliding mode control paper</a> in its technical program.</span></li>
+  <li><time datetime="2026-10">Oct 2026</time><span><em>Mechanism and Machine Theory</em> published our <a href="{{ '/publication/Design' | relative_url }}">study of the SMU Haptic Glove</a> online.</span></li>
+  <li><time datetime="2026-07">Jul 2026</time><span>SMU Lyle featured my work on <a href="{{ '/posts/smu-lyle-laboratories-news/' | relative_url }}">laboratory development and curriculum design</a>.</span></li>
+</ul>
 
 <div class="academic-columns" markdown="1">
 <section markdown="1">
@@ -39,7 +53,7 @@ With more than five years of prior experience in industrial automation, I connec
 
 <dl class="education-list">
   <dt>Ph.D. in Mechanical Engineering</dt>
-  <dd>Southern Methodist University · In progress</dd>
+  <dd>Southern Methodist University · Expected May 2027</dd>
   <dt>M.Sc. in Mechanical/Mechatronics Engineering</dt>
   <dd>Jordan University of Science and Technology · 2022</dd>
   <dt>B.Sc. in Mechatronics Engineering</dt>
@@ -54,13 +68,13 @@ With more than five years of prior experience in industrial automation, I connec
 {% assign recent_awards = site.awards | sort: 'date' | reverse %}
 <ul class="recognition-list">
 {% for award in recent_awards limit:3 %}
-  <li><span class="recognition-year">{{ award.date | date: '%Y' }}</span><a href="{{ award.url | relative_url }}">{{ award.title }}</a></li>
+  <li><span class="recognition-year">{% if award.display_year %}{{ award.display_year }}{% else %}{{ award.date | date: '%Y' }}{% endif %}</span><a href="{{ award.url | relative_url }}">{{ award.title }}</a></li>
 {% endfor %}
 </ul>
 
 ## Teaching and mentorship
 
-I help undergraduate engineers connect theory with practice through laboratory instruction in control systems, mechanical measurements, and mechatronics. My teaching spans MATLAB/Simulink, LabVIEW, Arduino, and experimental hardware.
+I taught undergraduate laboratories in control systems, mechanical measurements, and mechatronics at SMU. I also helped design experiments that let students test their models on physical hardware.
 
 [Explore my teaching experience →]({{ '/teaching/' | relative_url }})
 

@@ -6,11 +6,14 @@ author_profile: true
 excerpt: "Journal articles, conference papers, and manuscripts under review by Ammar H. Yacoub."
 ---
 
-{% if site.author.googlescholar %}
-<p class="publication-intro">Research in nonlinear control, haptics, and robotics. See also my <a href="{{ site.author.googlescholar }}">Google Scholar profile</a>.</p>
-{% endif %}
-
 {% assign sorted_publications = site.publications | sort: 'date' | reverse %}
+<p class="publication-intro">I publish as <strong>Ammar Yacoub</strong>. My earlier work on elevator control appeared under <strong>Ammar Hakam</strong>.</p>
+<div class="publication-jumps" aria-label="Publication sections" role="navigation">
+  {% for category in site.publication_category %}
+    {% assign papers = sorted_publications | where: 'category', category[0] %}
+    {% if papers.size > 0 %}<a href="#{{ category[0] | slugify }}">{{ category[1].title }} <span>({{ papers.size }})</span></a>{% endif %}
+  {% endfor %}
+</div>
 {% for category in site.publication_category %}
   {% assign category_publications = sorted_publications | where: 'category', category[0] %}
   {% if category_publications.size > 0 %}
@@ -22,3 +25,4 @@ excerpt: "Journal articles, conference papers, and manuscripts under review by A
   </section>
   {% endif %}
 {% endfor %}
+<p class="publication-profiles">More on <a href="{{ site.author.googlescholar | escape }}">Google Scholar</a> and <a href="{{ site.author.orcid }}">ORCID</a>.</p>

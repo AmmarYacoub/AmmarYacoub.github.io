@@ -10,8 +10,6 @@ image: /images/Just_Poster.jpg
 summary: Awarded second place for research presentation at the university’s Graduate Research Day poster competition.
 ---
 
-<img src="/images/Just_Poster.jpg" alt="Graduate Research Day award poster" class="align-right" width="400" loading="lazy">
+<img src="/images/web/poster-award.webp" alt="Graduate Research Day award poster" class="align-right" width="400" loading="lazy">
 
 Awarded Second Place in the Graduate Research Day Poster Competition, organized by the Graduate School at Jordan University of Science and Technology, in recognition of outstanding research presentation.
-
-

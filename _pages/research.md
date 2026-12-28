@@ -14,7 +14,7 @@ Pneumatic actuators are lightweight and well suited to haptic devices, but frict
 My work connects physical modeling with real-time implementation and hardware experiments, with the goal of delivering reliable force feedback for human–robot interaction.
 
 <figure class="research-figure">
-  <img src="{{ '/images/research/pneumatic-force-test-rig.jpg' | relative_url }}" alt="Pneumatic force-control test rig with a cylinder, displacement sensor, and load cell" width="897" height="585" loading="lazy">
+  <img src="{{ '/images/web/force-experiment.webp' | relative_url }}" alt="Pneumatic force-control test rig with a cylinder, displacement sensor, and load cell" width="897" height="585" loading="lazy">
   <figcaption>Pneumatic force-control test rig. ACC 2026, Fig. 8.</figcaption>
 </figure>
 
@@ -22,17 +22,17 @@ My work connects physical modeling with real-time implementation and hardware ex
 
 - [Adaptive sliding mode control with friction compensation]({{ '/publication/Adaptive' | relative_url }})
 - [Static friction compensation and sliding mode force control]({{ '/publication/ACC' | relative_url }})
-- [Adaptive super-twisting sliding mode force control]({{ '/publication/2027-07-01-pneumatic-cylinder-force-control' | relative_url }})
-- [Static friction modeling in miniature pneumatic cylinders]({{ '/publication/2015-10-01-paper-title-number-3' | relative_url }})
+- [Adaptive super-twisting sliding mode force control]({{ '/publication/adaptive-super-twisting/' | relative_url }})
+- [Static friction modeling in miniature pneumatic cylinders]({{ '/publication/miniature-cylinder-friction/' | relative_url }})
 
 ## Haptic interfaces for virtual palpation
 
-The **SMU Haptic Glove** is designed to bring the sense of touch to virtual palpation of 3D elastographic images. My collaborative work integrates mechanical design, fingertip localization, and force-transmission analysis to connect hand motion with interaction in a virtual environment.
+The **SMU Haptic Glove** is designed to bring the sense of touch to virtual palpation of 3D elastographic images. The glove tracks fingertip motion and uses small pneumatic cylinders to apply forces to the fingers. My goal is to help clinicians feel differences in tissue stiffness as they explore a medical image.
 
-I develop kinematic models to understand how the glove moves and validate them using embedded sensors, motion capture, and object-size estimation. This work provides a foundation for haptic interfaces that support medical image exploration.
+I develop kinematic models of the glove and test them by comparing its built-in sensors with motion capture and by estimating the size of objects held in the hand.
 
 <figure class="research-figure research-figure--glove">
-  <img src="{{ '/images/research/smu-haptic-glove.png' | relative_url }}" alt="SMU Haptic Glove touching a billiard ball during object-size estimation" width="778" height="726" loading="lazy">
+  <img src="{{ '/images/web/haptic-glove.webp' | relative_url }}" alt="SMU Haptic Glove touching a billiard ball during object-size estimation" width="778" height="726" loading="lazy">
   <figcaption>SMU Haptic Glove during object-size estimation. Mechanism and Machine Theory, Fig. 21.</figcaption>
 </figure>
 
@@ -45,6 +45,6 @@ I develop kinematic models to understand how the glove moves and validate them u
 
 My collaborative research also includes **magnetically actuated millimeter-scale locomotion**, extending my work in actuation and robotic dynamics.
 
-[Magnetically Actuated Millimeter-Scale Biped →]({{ '/publication/2009-10-01-paper-title-number-1' | relative_url }})
+[Magnetically Actuated Millimeter-Scale Biped →]({{ '/publication/magnetic-biped/' | relative_url }})
 
 For research inquiries and collaborations, [contact me](mailto:ayacoub@smu.edu).

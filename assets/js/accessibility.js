@@ -24,4 +24,24 @@
       }
     });
   }
+
+  document.querySelectorAll('.lab-gallery').forEach(gallery => {
+    const photos = gallery.querySelectorAll('.lab-photo');
+    const label = gallery.querySelector('.lab-index');
+    let current = 0;
+    const advance = step => {
+      photos[current].hidden = true;
+      current = (current + step + photos.length) % photos.length;
+      photos[current].hidden = false;
+      label.textContent = (current + 1) + ' of ' + photos.length;
+    };
+    gallery.querySelector('.lab-prev').addEventListener('click', () => advance(-1));
+    gallery.querySelector('.lab-next').addEventListener('click', () => advance(1));
+    gallery.addEventListener('keydown', event => {
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        event.preventDefault();
+        advance(event.key === 'ArrowLeft' ? -1 : 1);
+      }
+    });
+  });
 })();
