@@ -63,6 +63,10 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--academic-accent
 .research-figure figcaption { margin: .65rem 0 0; color: inherit; font-family: inherit; font-size: .82em; line-height: 1.55; }
 .research-figure figcaption strong { display: block; margin-bottom: .25rem; color: var(--academic-accent); font-size: 1.08em; }
 .research-goal { margin-bottom: 1.4rem; }
+.control-diagram { margin: 1.25rem 0 1.6rem; }
+.control-diagram > a { padding: clamp(.5rem, 2vw, 1.2rem); border: 1px solid var(--academic-border); }
+/* The feedback loop follows the top right edge of the diagram. */
+.control-diagram > a::after { left: .35rem; right: auto; }
 .glove-studies, .force-study { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-bottom: 1.4rem; }
 .glove-studies img { aspect-ratio: 1.12; object-fit: contain; padding: .35rem; border: 1px solid var(--academic-border); }
 .glove-studies .research-figure:last-child img { object-fit: cover; padding: 0; }
