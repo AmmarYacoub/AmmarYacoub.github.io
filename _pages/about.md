@@ -6,6 +6,10 @@ excerpt: "Ammar H. Yacoub — mechanical engineering Ph.D. candidate at SMU rese
 redirect_from:
   - /about/
   - /about.html
+selected_publications:
+  - /publication/Design
+  - /publication/ACC
+  - /publication/magnetic-biped/
 ---
 
 <div class="academic-intro">
@@ -27,6 +31,26 @@ redirect_from:
 As a research assistant in SMU’s Systems Lab, I work on the **SMU Haptic Glove** for virtual palpation of 3D elastography images. I model the glove’s kinematics and dynamics and experimentally test **sliding mode, super-twisting, and adaptive robust controllers** to improve force feedback from its pneumatic actuators.
 
 Before my Ph.D., I spent more than five years in [industrial automation]({{ '/cv/#industry-experience' | relative_url }}), working with the sensors, actuators, and control systems that keep production lines running.
+
+## Selected publications
+
+{% assign published_papers = site.publications | where: "status", "published" %}
+<ul class="selected-papers">
+  {% for path in page.selected_publications %}
+    {% assign paper = published_papers | where: "permalink", path | first %}
+    {% if paper %}
+      <li>
+        <time datetime="{{ paper.date | date: '%Y' }}">{{ paper.date | date: '%Y' }}</time>
+        <div>
+          <a href="{{ paper.url | relative_url }}" target="_blank" rel="noopener noreferrer">{{ paper.title | escape }}<span class="visually-hidden"> (opens in a new tab)</span></a>
+          <cite>{{ paper.venue | escape }}</cite>
+        </div>
+      </li>
+    {% endif %}
+  {% endfor %}
+</ul>
+
+[View all publications →]({{ '/publications/' | relative_url }})
 
 ## Recent news
 
